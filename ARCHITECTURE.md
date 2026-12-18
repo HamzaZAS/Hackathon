@@ -89,9 +89,9 @@ Prompt rules live in `prompts/diagnose.md`:
 
 ## DNotify integration
 - The server reads the DNotifier app ID and app secret from `DNOTIFIER_APP_ID` and `DNOTIFY_API_KEY`. The SDK uses HTTP with history and logging disabled.
-- If Claude vision credentials are absent, classify the photo lighting locally and ask DNotifier AI to rank three approved photo tips. The request contains only the lighting category. Photos, notes, and personal data stay out of DNotifier requests.
+- When local vision abstains or is unavailable, classify the photo lighting locally and ask DNotifier AI to rank three approved photo tips. The request contains only the lighting category. Photos, notes, and personal data stay out of DNotifier requests.
 - DNotifier needs AI access and a default model in AI Studio. If unavailable, the backend orders the same tips locally.
-- The endpoint returns a 503 with those tips when vision is unavailable. Claude remains the provider for actual photo diagnosis.
+- The endpoint returns a 503 with those tips when vision is unavailable. Actual photo assessments use Claude when configured and local MobileNetV2 otherwise. Its 38 PlantVillage classes are a limited screening tool. The local route abstains on low scores, narrow margins, or inadequate image detail.
 
 ## Frontend structure and state
 ```

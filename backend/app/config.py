@@ -20,6 +20,9 @@ DNOTIFY_API_KEY = (
     os.getenv("DNOTIFY_API_KEY") or os.getenv("DNOTIFIER_SECRET") or os.getenv("DNOTIFIER_LEGACY_SECRET") or ""
 ).strip()
 
+DNOTIFIER_PROVIDER = os.getenv("DNOTIFIER_PROVIDER", "").strip()
+DNOTIFIER_MODEL = os.getenv("DNOTIFIER_MODEL", "").strip()
+
 ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",

@@ -6,7 +6,12 @@ from typing import Literal
 from dnotifier import DNotifier
 from httpx import RequestError
 
-from ..config import DNOTIFIER_APP_ID, DNOTIFY_API_KEY
+from ..config import (
+    DNOTIFIER_APP_ID,
+    DNOTIFIER_MODEL,
+    DNOTIFIER_PROVIDER,
+    DNOTIFY_API_KEY,
+)
 
 logger = logging.getLogger(__name__)
 SERVICE_ID = "crop-doctor-service"
@@ -43,7 +48,7 @@ async def order_tips(lighting: Lighting) -> list[str] | None:
     try:
         async with asyncio.timeout(12):
             await client.connect()
-            if not client.ai_enabled or not client.current_model:
+            if not client.ai_enabled or not (client.current_model or (DNOTIFIER_PROVIDER and DNOTIFIER_MODEL)):
                 logger.info("DNotifier AI is unavailable or has no default model")
                 return None
             packet = await client.send_ai(
@@ -54,6 +59,8 @@ async def order_tips(lighting: Lighting) -> list[str] | None:
                     f"{lighting}. Reply with a JSON array containing light, frame, and focus "
                     "exactly once each, highest priority first. No other text."
                 )},
+                provider=DNOTIFIER_PROVIDER or None,
+                model=DNOTIFIER_MODEL or None,
                 save_history=False,
             )
         text = packet["data"]["message"].strip()

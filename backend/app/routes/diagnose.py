@@ -17,6 +17,7 @@ from ..config import ANTHROPIC_API_KEY
 from ..schemas import Diagnosis
 from ..services.diagnosis import LANGUAGES, diagnose_photo
 from ..services.dnotify import Lighting, photo_tips
+from ..services.local_vision import predict
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -122,7 +123,12 @@ async def diagnose(request: Request) -> Diagnosis | JSONResponse:
     try:
         if ANTHROPIC_API_KEY:
             return await diagnose_photo(normalized, language, note)
+        local_result = await run_in_threadpool(predict, normalized, language)
+        if local_result is not None and local_result.confidence != "low":
+            return local_result
         lighting = await run_in_threadpool(photo_lighting, normalized)
+        if local_result is not None:
+            return local_result.model_copy(update={"retake_tips": await photo_tips(lighting, language)})
         return JSONResponse(
             {"error": "vision_unavailable", "message": "Photo diagnosis is currently unavailable.",
              "tips": await photo_tips(lighting, language)},

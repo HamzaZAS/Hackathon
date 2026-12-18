@@ -93,6 +93,7 @@ def test_reports_provider_error(client, monkeypatch):
 
 def test_no_vision_returns_guidance_without_claiming_diagnosis(client, monkeypatch):
     monkeypatch.setattr(routes, "ANTHROPIC_API_KEY", "")
+    monkeypatch.setattr(routes, "predict", lambda *_: None)
     provider = AsyncMock(return_value=["Use daylight."])
     monkeypatch.setattr(routes, "photo_tips", provider)
     response = request_photo(client)

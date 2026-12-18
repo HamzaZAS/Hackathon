@@ -1,0 +1,1 @@
+{"name":"crop-doctor-vision","private":true,"type":"module","dependencies":{"onnxruntime-web":"1.23.2"}}

@@ -7,7 +7,7 @@
   "language": "Answer language",
   "take": "Take photo",
   "choose": "Choose photo",
-  "privacy": "We send your photo to an AI service for analysis. Our server does not store it.",
+  "privacy": "Our server does not store your photo. It uses an AI service only when cloud vision is configured.",
   "sample": "Try an example",
   "nav": {
     "story": "Field story",

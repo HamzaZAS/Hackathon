@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Navbar from './components/Navbar.jsx'
 import Home from './screens/Home.jsx'
+import Demo from './screens/Demo.jsx'
 import Preview from './screens/Preview.jsx'
 import Loading from './screens/Loading.jsx'
 import Result from './screens/Result.jsx'
@@ -48,7 +49,7 @@ export default function App() {
     cucumber: sampleCopy.cucumber,
     pepper: sampleCopy.pepper,
   }
-  const activeSample = samples[sampleId]
+
   const rtl = language === 'ur'
 
   useEffect(() => {
@@ -166,22 +167,8 @@ export default function App() {
         {screen === 'unclear' && <Unclear t={t} result={result} reset={reset} />}
         {screen === 'error' && <ErrorScreen t={t} error={error} tips={errorTips} retry={photo ? check : () => gallery.current.click()} reset={reset} sample={showSample} />}
         {screen === 'demo' && (
-          <>
-            <div className="sample-picker" role="group" aria-label={sampleCopy.demoPicker}>
-              {Object.entries(samples).map(([id, entry]) => (
-                <button key={id} className="secondary" aria-pressed={id === sampleId} onClick={() => setSampleId(id)}>
-                  {entry.crop}
-                </button>
-              ))}
-            </div>
-            <Result key={sampleId} t={t} result={{
-              crop: activeSample.crop,
-              likely_problem: activeSample.problem,
-              confidence: 'medium',
-              spoken_summary: activeSample.summary,
-              ...activeSample.lists,
-            }} language={language} reset={reset} demo />
-          </>
+          <Demo t={t} sampleCopy={sampleCopy} samples={samples} sampleId={sampleId}
+            onSelectSample={setSampleId} language={language} onCheck={() => jumpToSection('upload-title')} />
         )}
       </main>
     </>
