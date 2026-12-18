@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/health",
+      "destination": "https://hackathon-24j5.onrender.com/api/health"
+    },
+    {
+      "source": "/api/diagnose",
+      "destination": "https://hackathon-24j5.onrender.com/api/diagnose"
+    }
+  ]
+}
