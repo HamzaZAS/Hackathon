@@ -50,3 +50,6 @@ Run `python -m pytest` and `python -m ruff check .` from `backend/` with its env
 =======
 # Hackathon
 >>>>>>> c01972a0b087ec034866d5e3e759275e3a57966f
+>>>>>>>
+>>>>>>> @denotifier
+>>>>>>> 
