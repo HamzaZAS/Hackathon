@@ -1,0 +1,89 @@
+{
+  "name": "Crop Doctor",
+  "headline": "A closer look at your crop.",
+  "intro": "See what might be wrong with your plant and what you can do next.",
+  "check": "Check your crop",
+  "one": "Start with one clear photo of a leaf, stem, or fruit.",
+  "language": "Answer language",
+  "take": "Take photo",
+  "choose": "Choose photo",
+  "privacy": "We send your photo to an AI service for analysis. Our server does not store it.",
+  "sample": "Try an example",
+  "nav": {
+    "story": "Field story",
+    "how": "How it works",
+    "examples": "Examples",
+    "cta": "Check crop",
+    "menu": "Menu",
+    "ticker": [
+      { "highlight": "3 languages", "text": "English, اردو & हिन्दी" },
+      { "highlight": "1 clear photo", "text": "fast first crop check" },
+      { "highlight": "No account needed", "text": "photos never stored" },
+      { "highlight": "Voice read-aloud", "text": "plus low-cost next steps" },
+      { "highlight": "3 crop examples", "text": "try offline anytime" }
+    ]
+  },
+  "guide": "A good photo makes the difference",
+  "tips": [
+    "Use daylight.",
+    "Fill the frame with one affected leaf.",
+    "Hold still so the details are sharp."
+  ],
+  "vision_unavailable": "Photo diagnosis is unavailable right now. These tips can help you prepare a clearer photo.",
+  "preview": "Your crop photo",
+  "retake": "Choose another photo",
+  "submit": "Check my crop",
+  "working": [
+    "Looking closely at your crop…",
+    "Checking what the photo shows…",
+    "Writing simple next steps…"
+  ],
+  "result": "Crop assessment",
+  "confidence": "Confidence",
+  "levels": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High"
+  },
+  "sections": {
+    "what_i_see": "What we see",
+    "low_cost_actions": "Try now",
+    "prevention": "Prevent it",
+    "see_expert_if": "See an expert if",
+    "other_possibilities": "Other possibilities"
+  },
+  "safety": "This is first advice. Ask a local agriculture officer before using any chemical.",
+  "unclear": "Let's try a clearer photo",
+  "retry": "Try again",
+  "new": "Check another crop",
+  "listen": "Listen",
+  "stop": "Stop audio",
+  "noVoice": "You can read the summary below.",
+  "errorTitle": "We couldn’t check your crop",
+  "bad_file": "Choose a valid JPG, PNG, or WebP photo under 10 MB.",
+  "timeout": "The check took too long. Please try again.",
+  "rate_limited": "Too many checks. Wait a minute and try again.",
+  "ai_error": "The crop checker is unavailable right now. Try again or open the example.",
+  "network": "We couldn't connect. Check your connection and try again.",
+  "demo": "Example result",
+  "sampleCrop": "Tomato",
+  "sampleProblem": "Possible leaf spot",
+  "sampleSummary": "Dark spots appear on the leaf. Keep the leaves dry and ask an officer if new spots spread.",
+  "sampleLists": {
+    "what_i_see": [
+      "Round dark spots on one leaf."
+    ],
+    "low_cost_actions": [
+      "Water the soil at the base of the plant."
+    ],
+    "prevention": [
+      "Leave room for air between plants."
+    ],
+    "see_expert_if": [
+      "New spots appear on many leaves or on the fruit."
+    ],
+    "other_possibilities": [
+      "Damage from weather or handling."
+    ]
+  }
+}

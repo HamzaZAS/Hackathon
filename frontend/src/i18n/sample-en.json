@@ -1,0 +1,47 @@
+{
+  "demoPicker": "Sample crop",
+  "cucumber": {
+    "crop": "Cucumber",
+    "problem": "Possible powdery mildew",
+    "summary": "White patches are visible. Improve airflow and check if the patches spread to new leaves.",
+    "lists": {
+      "what_i_see": [
+        "Powdery white patches on the leaf."
+      ],
+      "low_cost_actions": [
+        "Keep leaves dry when watering."
+      ],
+      "prevention": [
+        "Give vines room to grow."
+      ],
+      "see_expert_if": [
+        "The white patches spread to new leaves."
+      ],
+      "other_possibilities": [
+        "Residue left after water dried."
+      ]
+    }
+  },
+  "pepper": {
+    "crop": "Chilli pepper",
+    "problem": "Possible heat stress",
+    "summary": "The leaf edges curl. Check the soil and watch whether the plant perks up when it cools down.",
+    "lists": {
+      "what_i_see": [
+        "Curled edges with some dry areas."
+      ],
+      "low_cost_actions": [
+        "Check if the soil near the roots is dry."
+      ],
+      "prevention": [
+        "Water near the base in the cooler part of the day."
+      ],
+      "see_expert_if": [
+        "The plant stays wilted after the day cools."
+      ],
+      "other_possibilities": [
+        "Water stress or insect feeding."
+      ]
+    }
+  }
+}
